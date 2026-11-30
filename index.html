@@ -232,21 +232,41 @@ const draw=()=>{
  const fmt=pts=>pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
  let o=`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f2d"/><stop offset="1" stop-color="#121614"/></linearGradient><pattern id="vias" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#0a2a66"/></pattern></defs>`;
  o+=`<rect width="${W}" height="${H}" fill="var(--mask2)"/><rect width="${W}" height="${H}" fill="url(#vias)"/>`;
- // traces: header pin -> along its lane -> up into the chip pin. Nearer chips take the lanes closest to the chips, so nothing crosses.
+ // 45° chamfer on every corner of an orthogonal path, like a routed PCB trace
+ const cham=(pts,c)=>{const out=[pts[0]];for(let i=1;i<pts.length-1;i++){const [ax,ay]=pts[i-1],[bx,by]=pts[i],[qx,qy]=pts[i+1];const l1=Math.hypot(bx-ax,by-ay),l2=Math.hypot(qx-bx,qy-by),k=Math.min(c,l1/2,l2/2);if(!l1||!l2){out.push(pts[i]);continue;}out.push([bx-(bx-ax)/l1*k,by-(by-ay)/l1*k],[bx+(qx-bx)/l2*k,by+(qy-by)/l2*k]);}out.push(pts[pts.length-1]);return out;};
+ const paths=[],hp=[];
+ if(!nar){
+  // J1 vertical at the left; pins sit closer together than the lanes, so traces fan out at 45°
+  const span=l1-l0,hs=Math.min(10,span/(L-1)),hm=(l0+l1)/2,x1=hu+16;
+  for(let i=0;i<n;i++)use.forEach((m,k)=>{
+   const j=i*P+k,v=lane(j),u=pu(i,m),yh=hm+(j-(L-1)/2)*hs,dv=v-yh;
+   hp.push([hu,yh]);
+   paths.push([[hu,yh],[x1,yh],[x1+Math.abs(dv),v],...cham([[x1+Math.abs(dv),v],[u,v],[u,cv+cd+4]],10).slice(1)]);
+  });
+ }else{
+  // phone: J1 vertical on the left, chips stacked on the right, pins on the chips' left edges
+  const chipL=W-(cv+cd)-4,hs=11,hm=(us+ue)/2,xa=hu+22,xb=chipL-18,pins=[];
+  for(let i=0;i<n;i++)use.forEach(m=>pins.push(pu(i,m)));
+  const N=pins.length,yh=pins.map((_,j)=>hm+(j-(N-1)/2)*hs);
+  const up=[],dn=[];pins.forEach((y,j)=>(y<yh[j]?up:dn).push(j));
+  const lx=new Array(N),step=(xb-xa)/Math.max(1,Math.max(up.length,dn.length)-1);
+  up.forEach((j,r)=>lx[j]=xa+step*r);dn.slice().reverse().forEach((j,r)=>lx[j]=xa+step*r);
+  pins.forEach((y,j)=>{hp.push([hu,yh[j]]);paths.push(cham([[hu,yh[j]],[lx[j],yh[j]],[lx[j],y],[chipL,y]],7));});
+ }
  let tr="",pads="";
- for(let i=0;i<n;i++)use.forEach((m,k)=>{
-  const j=i*P+k,v=lane(j),u=pu(i,m);
-  const d=fmt([T(hu,v),T(u,v),T(u,cv+cd+4)]);
+ paths.forEach((pts,j)=>{
+  const xy=nar?pts:pts.map(q=>T(q[0],q[1]));
+  const d=fmt(xy);
   tr+=`<path class="trace" d="${d}"/>`;
-  if(k===1)tr+=`<path class="pulse" d="${d}" style="animation-delay:${i*0.9}s"/>`;
-  const [vx,vy]=T(u,v);pads+=`<circle cx="${vx}" cy="${vy}" r="2.6" fill="#e0a868"/>`;
+  if(j%4===1)tr+=`<path class="pulse" d="${d}" style="animation-delay:${(j/4)*0.9}s"/>`;
  });
- const hb=box(hu-8,lane(0)-12,hu+8,lane(L-1)+12);
+ const hxy=nar?hp:hp.map(q=>T(q[0],q[1]));
+ const ys=hxy.map(q=>q[1]),hx=hxy[0][0];
+ const hb={x:hx-8,y:Math.min(...ys)-10,w:16,h:Math.max(...ys)-Math.min(...ys)+20};
  o+=`<rect x="${hb.x}" y="${hb.y}" width="${hb.w}" height="${hb.h}" rx="2" fill="#20262e"/>`;
- o+=tr+pads;
- for(let j=0;j<L;j++){const [x,y]=T(hu,lane(j));o+=`<circle cx="${x}" cy="${y}" r="4" fill="#d9a066"/>`;}
- o+=nar?`<text x="${hb.x+hb.w+8}" y="${hb.y+hb.h/2+5}" fill="#d3def5" font-family="JetBrains Mono,monospace" font-size="14">J1</text>`
-       :`<text x="${hb.x}" y="${hb.y-10}" fill="#d3def5" font-family="JetBrains Mono,monospace" font-size="14">J1</text>`;
+ o+=tr;
+ hxy.forEach(([x,y])=>o+=`<circle cx="${x}" cy="${y}" r="4" fill="#d9a066"/>`);
+ o+=`<text x="${hb.x}" y="${hb.y-10}" fill="#d3def5" font-family="JetBrains Mono,monospace" font-size="14">J1</text>`;
  projects.forEach((p,i)=>{
   const c=box(cx(i),cv,cx(i)+cu,cv+cd),sh=6;
   let pins="";
