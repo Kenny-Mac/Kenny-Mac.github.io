@@ -31,7 +31,7 @@ nav a:hover,nav a:focus-visible{color:var(--cu)}
 .btn:hover,.btn:focus-visible{outline:2px solid var(--cuhi);outline-offset:2px}
 .facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:18px;font-size:15px;color:#bccbea}
 .facts span{white-space:normal}
-.fig{position:relative;height:clamp(300px,34vw,400px);margin-top:28px}
+.fig{position:relative;height:clamp(270px,32vw,400px);margin-top:28px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fig .chip{cursor:pointer}
 .fig .chip:hover rect.body,.fig .chip:focus rect.body{stroke:var(--cuhi);stroke-width:2.5}
@@ -86,7 +86,7 @@ footer .contact{display:grid;gap:8px;font-size:16px}
 footer .contact a{color:var(--cuhi)}
 @media(max-width:900px){.part{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.top,footer .wrap{grid-template-columns:minmax(0,1fr)}.links{justify-content:flex-start}}
-@media(max-width:600px){.story,.two{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:4px 16px}nav b{width:100%}.fig{height:420px}.metrics div{border-right:0;border-bottom:1px solid var(--rule)}}
+@media(max-width:600px){.story,.two{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:4px 16px}nav b{width:100%}.metrics div{border-right:0;border-bottom:1px solid var(--rule)}}
 </style>
 </head>
 <body>
@@ -167,7 +167,7 @@ const projects=[
   built:"A state machine runs a zigzag search, picks up the washer with a 270° servo arm when the TCS3200 sees the target color, dead-reckons back to its start, sweeps for the NEC-coded IR beacon, then squares up to the bucket with ultrasonics and dumps. The H-bridge driver enforces a 10 ms dead time and never drives both directions at once.",
   hard:"Overcurrent protection never tripped. I turned the Pico into a test instrument (PWM through an RC filter as a DAC, interrupts timing the output) and measured trip points from 0.43 V to 2.60 V. That exposed three faults: the sense point sat on the high side near 9.6 V instead of near 0 V; a 0.1 Ω shunt needed 4.3 A to trip, so I resized it to about 0.5 Ω using I = V/R and P = I²R; and 200 Hz PWM chopped the stall current into 2–3 ms pulses. The fix measures the comparator's duty cycle over 300 ms windows against a learned baseline.",
   links:[["Overcurrent board datasheet I wrote (PDF)",""],["Code on GitHub","https://github.com/Kenny-Mac/Autonomous-Recycling-Rover"],["Demo video",""]]},
- {id:"maze",pn:"PRJ-02",chip:"MSP430 Maze",title:"Hedge maze game in MSP430 assembly",
+ {id:"maze",pn:"PRJ-02",chip:"MSP430 Maze",short:"Maze",title:"Hedge maze game in MSP430 assembly",
   one:"A fog-of-war maze game written entirely in assembly on an MSP430FR6989. It draws to a 128×128 color TFT over SPI, reads a joystick through the 12-bit ADC, and gives you bombs that break through orange walls.",
   role:"Wrote the game in MSP430 assembly: display driver, input handling and game logic",time:"Microcontrollers final project · Spring 2026",
   stack:["MSP430FR6989","Assembly","SPI (eUSCI_B0)","12-bit ADC","ST7735 TFT"],
@@ -176,7 +176,7 @@ const projects=[
   built:"A 16×16 maze stored as a byte map (path, wall, goal, bombable wall). The ADC samples the joystick's two axes; each move is bounds-checked, then a 5×5 area around the player is revealed by drawing 8×8-pixel cells through the ST7735's column and row address windows. Two buttons handle reset and a 3-bomb inventory, and reaching the goal shows a win screen.",
   hard:"The MSP430 has no hardware multiply, and nested calls kept overwriting the registers holding loop state. I computed every map and pixel index with left shifts (row × 16, col × 8), moved loop state into RAM variables so it survives calls, and wrote a variable-argument macro to send the ST7735's long initialization sequence cleanly.",
   links:[["Code on GitHub","https://github.com/Kenny-Mac/MSP430-Maze-Game"],["Gameplay video",""]]},
- {id:"nfc",pn:"PRJ-03",status:"In progress",chip:"NFC Opener",title:"Battery-powered NFC garage door opener",
+ {id:"nfc",pn:"PRJ-03",status:"In progress",chip:"NFC Opener",short:"NFC",title:"Battery-powered NFC garage door opener",
   one:"A weatherproof outdoor reader that wakes from deep sleep when an authorized NFC card is tapped, then opens a Chamberlain garage door by electrically pressing a paired remote, with no wiring into the opener.",
   role:"System requirements, component selection, power budget, pin planning, firmware v0.1 and the outdoor enclosure design",time:"Personal project · started Nov 2026; parts on order",
   stack:["ESP32-C3 (RISC-V)","PN5180 NFC","C++ / Arduino","SPI","Optocoupler isolation","Low-power design","Autodesk Fusion"],
@@ -218,56 +218,44 @@ const cham=(pts,c)=>{const out=[pts[0]];for(let i=1;i<pts.length-1;i++){const [a
 const fmt=pts=>pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
 const draw=()=>{
  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
- const nar=W<560,n=projects.length;
- // every chip is horizontal: pins along its top and bottom edges; traces always enter the bottom pins
- const NP=nar?6:8,use=nar?[1,3,5]:[1,3,5,7],P=use.length,L=n*P;
- let chips=[],hx,hy=[],paths=[];
- if(!nar){
-  const cw=Math.min(230,W/(n+1.8)),ch=Math.min(118,H*0.3),cy=H*0.1;
-  hx=Math.max(40,W*0.05);
-  const l0=cy+ch+30,l1=H-30,lane=j=>l0+(l1-l0)*j/(L-1);
-  const us=hx+70,ue=W-30,gap=(ue-us-n*cw)/(n+1);
-  for(let i=0;i<n;i++)chips.push({x:us+gap*(i+1)+cw*i,y:cy,w:cw,h:ch});
-  const hs=Math.min(10,(l1-l0)/(L-1)),hm=(l0+l1)/2,x1=hx+16;
-  chips.forEach((c,i)=>use.forEach((m,k)=>{
-   const j=i*P+k,v=lane(j),u=c.x+c.w*(m+0.5)/NP,yh=hm+(j-(L-1)/2)*hs,dv=Math.abs(v-yh);
-   hy.push(yh);
-   paths.push([[hx,yh],[x1,yh],[x1+dv,v],...cham([[x1+dv,v],[u,v],[u,c.y+c.h+4]],10).slice(1)]);
-  }));
- }else{
-  // phone: chips stacked on the right, J1 at the top left; each trace runs right, drops down a lane,
-  // then runs under its chip and turns up into a bottom pin. Upper J1 pins take the rightmost lanes
-  // and the shallowest channels, so no two traces cross.
-  const cw=Math.min(200,W*0.55),ch=62,top=26,gapY=50,cx=W-16-cw;
-  for(let i=0;i<n;i++)chips.push({x:cx,y:top+i*(ch+gapY),w:cw,h:ch});
-  hx=26;const hs=10,h0=top+22;
-  const xa=hx+22,xb=cx-14;
-  chips.forEach((c,i)=>use.forEach((m,k)=>{
-   const j=i*P+k,yh=h0+j*hs,lx=xb-(xb-xa)*j/(L-1),chy=c.y+c.h+16+k*11,px=c.x+c.w*(m+0.5)/NP;
-   hy.push(yh);
-   paths.push(cham([[hx,yh],[lx,yh],[lx,chy],[px,chy],[px,c.y+c.h+4]],7));
-  }));
- }
+ const n=projects.length,NP=8,use=[1,3,5,7],P=use.length,L=n*P;
+ // one layout at every width: chips in a row on top, J1 lying along the bottom with its pins pointing up
+ const side=Math.max(16,W*0.04),cw=Math.min(230,(W-2*side)/(n+(n+1)*0.35)),gap=(W-2*side-n*cw)/(n+1);
+ const ch=Math.min(110,Math.max(64,H*0.28)),cy=Math.max(18,H*0.08);
+ const chips=projects.map((p,i)=>({p,x:side+gap*(i+1)+cw*i,y:cy,w:cw,h:ch}));
+ const hs=Math.max(9,Math.min(12,W/90)),hy=H-30,h0=W/2-(L-1)*hs/2;
+ const top=cy+ch+18,bot=hy-22;
+ const tg=[];chips.forEach((c,i)=>use.forEach(m=>tg.push(c.x+c.w*(m+0.5)/NP)));
+ const hxs=tg.map((_,j)=>h0+j*hs);
+ // traces heading right: left ones take the higher lanes; heading left: right ones take the higher lanes. Nothing crosses.
+ const R=[],Lf=[];tg.forEach((x,j)=>(x>=hxs[j]?R:Lf).push(j));
+ const nl=Math.max(R.length,Lf.length),ly=r=>top+(bot-top)*(nl>1?r/(nl-1):0.5),lane=new Array(L);
+ R.forEach((j,r)=>lane[j]=ly(r));Lf.slice().reverse().forEach((j,r)=>lane[j]=ly(r));
+ const c45=Math.min(9,(bot-top)/(nl+1));
+ const paths=tg.map((x,j)=>cham([[hxs[j],hy],[hxs[j],lane[j]],[x,lane[j]],[x,cy+ch+4]],c45));
  let o=`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f2d"/><stop offset="1" stop-color="#121614"/></linearGradient><pattern id="vias" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#0a2a66"/></pattern></defs>`;
  o+=`<rect width="${W}" height="${H}" fill="var(--mask2)"/><rect width="${W}" height="${H}" fill="url(#vias)"/>`;
- const hb={x:hx-8,y:Math.min(...hy)-10,w:16,h:Math.max(...hy)-Math.min(...hy)+20};
+ const hb={x:hxs[0]-10,y:hy-8,w:hxs[L-1]-hxs[0]+20,h:16};
  o+=`<rect x="${hb.x}" y="${hb.y}" width="${hb.w}" height="${hb.h}" rx="2" fill="#20262e"/>`;
  paths.forEach((pts,j)=>{const d=fmt(pts);o+=`<path class="trace" d="${d}"/>`;if(j%P===1)o+=`<path class="pulse" d="${d}" style="animation-delay:${Math.floor(j/P)*0.9}s"/>`;});
- hy.forEach(y=>o+=`<circle cx="${hx}" cy="${y}" r="4" fill="#d9a066"/>`);
- o+=`<text x="${hb.x}" y="${hb.y-10}" fill="#d3def5" font-family="JetBrains Mono,monospace" font-size="14">J1</text>`;
- chips.forEach((c,i)=>{
-  const p=projects[i];let pins="";
+ hxs.forEach(x=>o+=`<circle cx="${x}" cy="${hy}" r="${hs>10?4:3.4}" fill="#d9a066"/>`);
+ o+=`<text x="${hb.x-8}" y="${hy+5}" text-anchor="end" fill="#d3def5" font-family="JetBrains Mono,monospace" font-size="14">J1</text>`;
+ const fs=Math.max(13,Math.min(20,cw*0.12)),fs2=Math.max(12,Math.min(14,cw*0.08));
+ chips.forEach(c=>{
+  let lab=c.p.chip,f=Math.min(20,(c.w-14)/(lab.length*0.6));
+  if(f<13&&c.p.short){lab=c.p.short;f=Math.min(20,(c.w-14)/(lab.length*0.6));}
+  f=Math.max(12,Math.min(fs,f));
+  let pins="";
   for(let m=0;m<NP;m++){const px=c.x+c.w*(m+0.5)/NP-3;pins+=`<rect x="${px}" y="${c.y-7}" width="6" height="8" fill="#c9cdcb"/><rect x="${px}" y="${c.y+c.h-1}" width="6" height="8" fill="#c9cdcb"/>`;}
-  const fs=nar?16:Math.max(15,Math.min(20,c.w*0.12));
-  o+=`<g class="chip" tabindex="0" role="link" data-id="${p.id}" aria-label="Go to ${esc(p.title)}">
-   <rect x="${c.x+6}" y="${c.y+6}" width="${c.w}" height="${c.h}" rx="5" fill="#050f2a" opacity=".55"/>
+  o+=`<g class="chip" tabindex="0" role="link" data-id="${c.p.id}" aria-label="Go to ${esc(c.p.title)}">
+   <rect x="${c.x+5}" y="${c.y+6}" width="${c.w}" height="${c.h}" rx="5" fill="#050f2a" opacity=".55"/>
    ${pins}
    <rect class="body" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="5" fill="url(#g1)" stroke="#3b423f" stroke-width="1.5"/>
-   <circle cx="${c.x+13}" cy="${c.y+13}" r="4" fill="#3d4441"/>
-   <text x="${c.x+c.w/2}" y="${c.y+c.h/2-(nar?1:2)}" text-anchor="middle" fill="#f1f4f2" font-family="Inter Tight,sans-serif" font-weight="700" font-size="${fs.toFixed(1)}">${esc(p.chip)}</text>
-   <text x="${c.x+c.w/2}" y="${c.y+c.h/2+(nar?17:20)}" text-anchor="middle" fill="#b9c2be" font-family="JetBrains Mono,monospace" font-size="${nar?13:14}">${esc(p.pn)}</text></g>`;
+   <circle cx="${c.x+11}" cy="${c.y+11}" r="3.5" fill="#3d4441"/>
+   <text x="${c.x+c.w/2}" y="${c.y+c.h/2-2}" text-anchor="middle" fill="#f1f4f2" font-family="Inter Tight,sans-serif" font-weight="700" font-size="${f.toFixed(1)}">${esc(lab)}</text>
+   <text x="${c.x+c.w/2}" y="${c.y+c.h/2+fs2+6}" text-anchor="middle" fill="#b9c2be" font-family="JetBrains Mono,monospace" font-size="${fs2.toFixed(1)}">${esc(c.p.pn)}</text></g>`;
  });
- o+=`<text x="${W-14}" y="${H-10}" text-anchor="end" fill="#9db2df" font-family="JetBrains Mono,monospace" font-size="13">${nar?"tap a chip":"click a chip to open the project"}</text>`;
+ o+=`<text x="${W-12}" y="${H-10}" text-anchor="end" fill="#9db2df" font-family="JetBrains Mono,monospace" font-size="13">${W<560?"tap a chip":"click a chip to open the project"}</text>`;
  s.innerHTML=o;
 };
 const ro=new ResizeObserver(draw);ro.observe(s);
