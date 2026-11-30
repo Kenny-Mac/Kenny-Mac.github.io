@@ -214,73 +214,58 @@ document.getElementById("parts").innerHTML=projects.map(p=>`
 document.getElementById("skillgrid").innerHTML=skills.map(g=>`<div><h3>${esc(g[0])}</h3><ul>${g[1].map(s=>`<li>${esc(s[0])}<small>${esc(s[1])}</small></li>`).join("")}</ul></div>`).join("");
 
 const s=document.getElementById("pcb");
+const cham=(pts,c)=>{const out=[pts[0]];for(let i=1;i<pts.length-1;i++){const [ax,ay]=pts[i-1],[bx,by]=pts[i],[qx,qy]=pts[i+1];const l1=Math.hypot(bx-ax,by-ay),l2=Math.hypot(qx-bx,qy-by),k=Math.min(c,l1/2,l2/2);if(!l1||!l2){out.push(pts[i]);continue;}out.push([bx-(bx-ax)/l1*k,by-(by-ay)/l1*k],[bx+(qx-bx)/l2*k,by+(qy-by)/l2*k]);}out.push(pts[pts.length-1]);return out;};
+const fmt=pts=>pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
 const draw=()=>{
  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
  const nar=W<560,n=projects.length;
- // u runs along the row of chips, v runs across it; narrow screens rotate the board
- const U=nar?H:W,V=nar?W:H;
- const T=(u,v)=>nar?[W-v,u]:[u,v];
- const box=(u0,v0,u1,v1)=>{const [x0,y0]=T(u0,v0),[x1,y1]=T(u1,v1);return{x:Math.min(x0,x1),y:Math.min(y0,y1),w:Math.abs(x1-x0),h:Math.abs(y1-y0)};};
- const NP=nar?5:8,use=nar?[0,2,4]:[1,3,5,7],P=use.length;
- const cu=nar?80:Math.min(230,U/(n+1.8)),cd=nar?Math.min(190,V*0.52):Math.min(118,V*0.3),cv=nar?16:V*0.1;
- const hu=nar?34:Math.max(40,U*0.05);
- const l0=cv+cd+(nar?22:30),l1=V-(nar?26:30),L=n*P;
- const lane=j=>l0+(l1-l0)*j/(L-1);
- const us=hu+(nar?44:70),ue=U-(nar?44:30),gap=(ue-us-n*cu)/(n+1);
- const cx=i=>us+gap*(i+1)+cu*i;
- const pu=(i,m)=>cx(i)+cu*(m+0.5)/NP;
- const fmt=pts=>pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+ // every chip is horizontal: pins along its top and bottom edges; traces always enter the bottom pins
+ const NP=nar?6:8,use=nar?[1,3,5]:[1,3,5,7],P=use.length,L=n*P;
+ let chips=[],hx,hy=[],paths=[];
+ if(!nar){
+  const cw=Math.min(230,W/(n+1.8)),ch=Math.min(118,H*0.3),cy=H*0.1;
+  hx=Math.max(40,W*0.05);
+  const l0=cy+ch+30,l1=H-30,lane=j=>l0+(l1-l0)*j/(L-1);
+  const us=hx+70,ue=W-30,gap=(ue-us-n*cw)/(n+1);
+  for(let i=0;i<n;i++)chips.push({x:us+gap*(i+1)+cw*i,y:cy,w:cw,h:ch});
+  const hs=Math.min(10,(l1-l0)/(L-1)),hm=(l0+l1)/2,x1=hx+16;
+  chips.forEach((c,i)=>use.forEach((m,k)=>{
+   const j=i*P+k,v=lane(j),u=c.x+c.w*(m+0.5)/NP,yh=hm+(j-(L-1)/2)*hs,dv=Math.abs(v-yh);
+   hy.push(yh);
+   paths.push([[hx,yh],[x1,yh],[x1+dv,v],...cham([[x1+dv,v],[u,v],[u,c.y+c.h+4]],10).slice(1)]);
+  }));
+ }else{
+  // phone: chips stacked on the right, J1 at the top left; each trace runs right, drops down a lane,
+  // then runs under its chip and turns up into a bottom pin. Upper J1 pins take the rightmost lanes
+  // and the shallowest channels, so no two traces cross.
+  const cw=Math.min(200,W*0.55),ch=62,top=26,gapY=50,cx=W-16-cw;
+  for(let i=0;i<n;i++)chips.push({x:cx,y:top+i*(ch+gapY),w:cw,h:ch});
+  hx=26;const hs=10,h0=top+22;
+  const xa=hx+22,xb=cx-14;
+  chips.forEach((c,i)=>use.forEach((m,k)=>{
+   const j=i*P+k,yh=h0+j*hs,lx=xb-(xb-xa)*j/(L-1),chy=c.y+c.h+16+k*11,px=c.x+c.w*(m+0.5)/NP;
+   hy.push(yh);
+   paths.push(cham([[hx,yh],[lx,yh],[lx,chy],[px,chy],[px,c.y+c.h+4]],7));
+  }));
+ }
  let o=`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f2d"/><stop offset="1" stop-color="#121614"/></linearGradient><pattern id="vias" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#0a2a66"/></pattern></defs>`;
  o+=`<rect width="${W}" height="${H}" fill="var(--mask2)"/><rect width="${W}" height="${H}" fill="url(#vias)"/>`;
- // 45° chamfer on every corner of an orthogonal path, like a routed PCB trace
- const cham=(pts,c)=>{const out=[pts[0]];for(let i=1;i<pts.length-1;i++){const [ax,ay]=pts[i-1],[bx,by]=pts[i],[qx,qy]=pts[i+1];const l1=Math.hypot(bx-ax,by-ay),l2=Math.hypot(qx-bx,qy-by),k=Math.min(c,l1/2,l2/2);if(!l1||!l2){out.push(pts[i]);continue;}out.push([bx-(bx-ax)/l1*k,by-(by-ay)/l1*k],[bx+(qx-bx)/l2*k,by+(qy-by)/l2*k]);}out.push(pts[pts.length-1]);return out;};
- const paths=[],hp=[];
- if(!nar){
-  // J1 vertical at the left; pins sit closer together than the lanes, so traces fan out at 45°
-  const span=l1-l0,hs=Math.min(10,span/(L-1)),hm=(l0+l1)/2,x1=hu+16;
-  for(let i=0;i<n;i++)use.forEach((m,k)=>{
-   const j=i*P+k,v=lane(j),u=pu(i,m),yh=hm+(j-(L-1)/2)*hs,dv=v-yh;
-   hp.push([hu,yh]);
-   paths.push([[hu,yh],[x1,yh],[x1+Math.abs(dv),v],...cham([[x1+Math.abs(dv),v],[u,v],[u,cv+cd+4]],10).slice(1)]);
-  });
- }else{
-  // phone: J1 vertical on the left, chips stacked on the right, pins on the chips' left edges
-  const chipL=W-(cv+cd)-4,hs=11,hm=(us+ue)/2,xa=hu+22,xb=chipL-18,pins=[];
-  for(let i=0;i<n;i++)use.forEach(m=>pins.push(pu(i,m)));
-  const N=pins.length,yh=pins.map((_,j)=>hm+(j-(N-1)/2)*hs);
-  const up=[],dn=[];pins.forEach((y,j)=>(y<yh[j]?up:dn).push(j));
-  const lx=new Array(N),step=(xb-xa)/Math.max(1,Math.max(up.length,dn.length)-1);
-  up.forEach((j,r)=>lx[j]=xa+step*r);dn.slice().reverse().forEach((j,r)=>lx[j]=xa+step*r);
-  pins.forEach((y,j)=>{hp.push([hu,yh[j]]);paths.push(cham([[hu,yh[j]],[lx[j],yh[j]],[lx[j],y],[chipL,y]],7));});
- }
- let tr="",pads="";
- paths.forEach((pts,j)=>{
-  const xy=nar?pts:pts.map(q=>T(q[0],q[1]));
-  const d=fmt(xy);
-  tr+=`<path class="trace" d="${d}"/>`;
-  if(j%4===1)tr+=`<path class="pulse" d="${d}" style="animation-delay:${(j/4)*0.9}s"/>`;
- });
- const hxy=nar?hp:hp.map(q=>T(q[0],q[1]));
- const ys=hxy.map(q=>q[1]),hx=hxy[0][0];
- const hb={x:hx-8,y:Math.min(...ys)-10,w:16,h:Math.max(...ys)-Math.min(...ys)+20};
+ const hb={x:hx-8,y:Math.min(...hy)-10,w:16,h:Math.max(...hy)-Math.min(...hy)+20};
  o+=`<rect x="${hb.x}" y="${hb.y}" width="${hb.w}" height="${hb.h}" rx="2" fill="#20262e"/>`;
- o+=tr;
- hxy.forEach(([x,y])=>o+=`<circle cx="${x}" cy="${y}" r="4" fill="#d9a066"/>`);
+ paths.forEach((pts,j)=>{const d=fmt(pts);o+=`<path class="trace" d="${d}"/>`;if(j%P===1)o+=`<path class="pulse" d="${d}" style="animation-delay:${Math.floor(j/P)*0.9}s"/>`;});
+ hy.forEach(y=>o+=`<circle cx="${hx}" cy="${y}" r="4" fill="#d9a066"/>`);
  o+=`<text x="${hb.x}" y="${hb.y-10}" fill="#d3def5" font-family="JetBrains Mono,monospace" font-size="14">J1</text>`;
- projects.forEach((p,i)=>{
-  const c=box(cx(i),cv,cx(i)+cu,cv+cd),sh=6;
-  let pins="";
-  for(let m=0;m<NP;m++){
-   const a=box(pu(i,m)-3,cv+cd-1,pu(i,m)+3,cv+cd+7),b=box(pu(i,m)-3,cv-7,pu(i,m)+3,cv+1);
-   pins+=`<rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" fill="#c9cdcb"/><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="#c9cdcb"/>`;
-  }
+ chips.forEach((c,i)=>{
+  const p=projects[i];let pins="";
+  for(let m=0;m<NP;m++){const px=c.x+c.w*(m+0.5)/NP-3;pins+=`<rect x="${px}" y="${c.y-7}" width="6" height="8" fill="#c9cdcb"/><rect x="${px}" y="${c.y+c.h-1}" width="6" height="8" fill="#c9cdcb"/>`;}
+  const fs=nar?16:Math.max(15,Math.min(20,c.w*0.12));
   o+=`<g class="chip" tabindex="0" role="link" data-id="${p.id}" aria-label="Go to ${esc(p.title)}">
-   <rect x="${c.x+sh}" y="${c.y+sh}" width="${c.w}" height="${c.h}" rx="5" fill="#050f2a" opacity=".55"/>
+   <rect x="${c.x+6}" y="${c.y+6}" width="${c.w}" height="${c.h}" rx="5" fill="#050f2a" opacity=".55"/>
    ${pins}
    <rect class="body" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="5" fill="url(#g1)" stroke="#3b423f" stroke-width="1.5"/>
    <circle cx="${c.x+13}" cy="${c.y+13}" r="4" fill="#3d4441"/>
-   <text x="${c.x+c.w/2}" y="${c.y+c.h/2-2}" text-anchor="middle" fill="#f1f4f2" font-family="Inter Tight,sans-serif" font-weight="700" font-size="${nar?17:Math.max(15,Math.min(20,cu*0.12)).toFixed(1)}">${esc(p.chip)}</text>
-   <text x="${c.x+c.w/2}" y="${c.y+c.h/2+20}" text-anchor="middle" fill="#b9c2be" font-family="JetBrains Mono,monospace" font-size="14">${esc(p.pn)}</text></g>`;
+   <text x="${c.x+c.w/2}" y="${c.y+c.h/2-(nar?1:2)}" text-anchor="middle" fill="#f1f4f2" font-family="Inter Tight,sans-serif" font-weight="700" font-size="${fs.toFixed(1)}">${esc(p.chip)}</text>
+   <text x="${c.x+c.w/2}" y="${c.y+c.h/2+(nar?17:20)}" text-anchor="middle" fill="#b9c2be" font-family="JetBrains Mono,monospace" font-size="${nar?13:14}">${esc(p.pn)}</text></g>`;
  });
  o+=`<text x="${W-14}" y="${H-10}" text-anchor="end" fill="#9db2df" font-family="JetBrains Mono,monospace" font-size="13">${nar?"tap a chip":"click a chip to open the project"}</text>`;
  s.innerHTML=o;
