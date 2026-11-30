@@ -165,7 +165,7 @@ const projects=[
   problem:"The class brief: detect washers by color, deliver the right one to a beacon-marked bucket, stay inside the arena tape, and stop the motors when they jam.",
   built:"A state machine runs a zigzag search, picks up the washer with a 270° servo arm when the TCS3200 sees the target color, dead-reckons back to its start, sweeps for the NEC-coded IR beacon, then squares up to the bucket with ultrasonics and dumps. The H-bridge driver enforces a 10 ms dead time and never drives both directions at once.",
   hard:"Overcurrent protection never tripped. I turned the Pico into a test instrument (PWM through an RC filter as a DAC, interrupts timing the output) and measured trip points from 0.43 V to 2.60 V. That exposed three faults: the sense point sat on the high side near 9.6 V instead of near 0 V; a 0.1 Ω shunt needed 4.3 A to trip, so I resized it to about 0.5 Ω using I = V/R and P = I²R; and 200 Hz PWM chopped the stall current into 2–3 ms pulses. The fix measures the comparator's duty cycle over 300 ms windows against a learned baseline.",
-  links:[["Overcurrent board datasheet I wrote (PDF)",""],["Code on GitHub",GH],["Demo video",""]]},
+  links:[["Overcurrent board datasheet I wrote (PDF)",""],["Code on GitHub","https://github.com/Kenny-Mac/Autonomous-Recycling-Rover"],["Demo video",""]]},
  {id:"maze",pn:"PRJ-02",chip:"MSP430 Maze",title:"Hedge maze game in MSP430 assembly",
   one:"A fog-of-war maze game written entirely in assembly on an MSP430FR6989. It draws to a 128×128 color TFT over SPI, reads a joystick through the 12-bit ADC, and gives you bombs that break through orange walls.",
   role:"Wrote the game in MSP430 assembly: display driver, input handling and game logic",time:"Microcontrollers final project · Spring 2026",
@@ -174,7 +174,7 @@ const projects=[
   problem:"Final project: build an interactive game on the MSP430 using real peripherals, with no C library to lean on.",
   built:"A 16×16 maze stored as a byte map (path, wall, goal, bombable wall). The ADC samples the joystick's two axes; each move is bounds-checked, then a 5×5 area around the player is revealed by drawing 8×8-pixel cells through the ST7735's column and row address windows. Two buttons handle reset and a 3-bomb inventory, and reaching the goal shows a win screen.",
   hard:"The MSP430 has no hardware multiply, and nested calls kept overwriting the registers holding loop state. I computed every map and pixel index with left shifts (row × 16, col × 8), moved loop state into RAM variables so it survives calls, and wrote a variable-argument macro to send the ST7735's long initialization sequence cleanly.",
-  links:[["Code on GitHub",GH],["Gameplay video",""]]},
+  links:[["Code on GitHub","https://github.com/Kenny-Mac/MSP430-Maze-Game"],["Gameplay video",""]]},
  {id:"nfc",pn:"PRJ-03",status:"In progress",chip:"NFC Opener",title:"Battery-powered NFC garage door opener",
   one:"A weatherproof outdoor reader that wakes from deep sleep when an authorized NFC card is tapped, then opens a Chamberlain garage door by electrically pressing a paired remote, with no wiring into the opener.",
   role:"System requirements, component selection, power budget, pin planning, firmware v0.1 and the outdoor enclosure design",time:"Personal project · started Nov 2026; parts on order",
@@ -183,7 +183,7 @@ const projects=[
   problem:"I wanted to open my garage with a tap of a card or phone, from a unit that mounts outside, runs on batteries, survives weather, and doesn't modify the opener.",
   built:"The PN5180 runs Low-Power Card Detection while the ESP32-C3 sleeps. A card disturbs the field, the reader raises an IRQ on GPIO5, and the MCU wakes, reads the UID over SPI and checks an allow-list. An authorized card drives a PC817 optocoupler for 500 ms across the button of a paired remote, so the rolling-code radio stays certified and untouched.",
   hard:"An NFC card has no power, so it can't wake anything, and constant polling drains batteries. Datasheet research showed the PN532 and RC522 have no low-power detection, and the PN5180 only supports it on firmware 4.0 or newer. I picked a module that ships with it, moved the wake pin into the C3's GPIO0–5 wake range, sized the battery divider for its ADC, and added pull-ups so the reader can't reset during sleep.",
-  links:[["Code on GitHub",GH],["Power budget and design notes",""],["Enclosure CAD",""]]}
+  links:[["Code on GitHub","https://github.com/Kenny-Mac/NFC-Garage-Opener"],["Power budget and design notes",""],["Enclosure CAD",""]]}
 ];
 const skills=[
  ["Embedded programming",[["MSP430 assembly","Maze"],["MicroPython (RP2040)","Rover"],["C++ / Arduino (ESP32-C3)","NFC"],["Interrupts, PWM, ADC, SPI","All"]]],
