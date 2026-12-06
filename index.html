@@ -5,88 +5,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kenny Mac | Computer Engineering</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1c);--ink:light-dark(#10141c,#e8ecf4);--mute:light-dark(#4f5868,#a6afc2);--rule:light-dark(#d9dfea,#243049);--panel:light-dark(#f3f5fa,#111a2c);--mask:#0c2e72;--mask2:#082258;--cu:light-dark(#a85f1c,#e09a52);--cuhi:#e8a865;--silk:#eef2fa}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--cu);text-underline-offset:3px}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent);text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+h1,h2,h3{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
-nav b{font-family:"Inter Tight",Inter,sans-serif;font-size:17px;margin-right:auto}
-nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:6px 0}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+nav b{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
 nav a:hover,nav a:focus-visible{color:var(--cu)}
 .hero{background:var(--mask);color:var(--silk);padding-bottom:0}
 .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
-.hero h1{font-size:clamp(36px,5vw,56px);font-weight:800}
-.hero p.lede{font-size:18px;max-width:60ch;margin:14px 0 0;color:#d3def5}
-.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;border:1.5px solid #6585c4;color:var(--silk)}
+.hero h1{font-size:clamp(40px,5vw,60px)}
+.hero p.title{font-size:clamp(20px,2vw,24px);font-weight:500;margin:8px 0 0;color:var(--silk)}
+.hero p.lede{font-size:18px;max-width:60ch;margin:12px 0 0;color:#d3def5}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:flex-end}
+.quiet{display:flex;gap:20px;margin-left:8px}
+.quiet a{color:var(--silk);text-decoration-color:color-mix(in srgb,var(--silk) 40%,transparent);min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;font-weight:500;text-decoration:none;border:1px solid color-mix(in srgb,var(--silk) 45%,transparent);color:var(--silk);transition:background-color .15s ease-out}
+.btn:hover{background:color-mix(in srgb,var(--silk) 10%,transparent)}
+.btn.main:hover{background:#f0b878}
+.btn:active{transform:scale(.98)}
 .btn.main{background:var(--cuhi);border-color:var(--cuhi);color:#1c1208}
 .btn:hover,.btn:focus-visible{outline:2px solid var(--cuhi);outline-offset:2px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:18px;font-size:15px;color:#bccbea}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px;font-size:15px;color:#bccbea}
 .facts span{white-space:normal}
-.fig{position:relative;height:clamp(270px,32vw,400px);margin-top:28px}
+.fig{position:relative;height:clamp(300px,32vw,420px);margin-top:28px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fig .chip{cursor:pointer}
-.fig .chip:hover rect.body,.fig .chip:focus rect.body{stroke:var(--cuhi);stroke-width:2.5}
+.fig .chip:hover .body,.fig .chip:focus .body{stroke:var(--cuhi);stroke-width:2}
+.fig .chip:focus-visible .silk{text-decoration:underline}
 .fig .chip:focus{outline:none}
 .trace{fill:none;stroke:#c98a4b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.pulse{fill:none;stroke:#ffd6a6;stroke-width:3;stroke-linecap:round;stroke-dasharray:14 400;animation:run 3.4s linear infinite}
-@keyframes run{to{stroke-dashoffset:-414}}
-@media(prefers-reduced-motion:reduce){.pulse{display:none}html{scroll-behavior:auto}}
-.sample{font-size:13px;color:#a5b8e0;margin:10px 0 0;padding-bottom:16px}
-.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:22px}
+.trace{transition:stroke .15s ease-out,opacity .15s ease-out}
+.trace.on{stroke:#f2bd85;opacity:1}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace{transition:none}}
+.sample{font-size:13px;color:#a5b8e0;margin:12px 0 0;padding-bottom:16px}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:24px}
 .sec-h h2{font-size:clamp(30px,3.6vw,42px)}
 .sec-h p{margin:0;color:var(--mute);max-width:56ch}
-.part{border-top:2px solid var(--ink);padding:26px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 44px}
-.part .pn{font:500 13px "JetBrains Mono",monospace;color:var(--cu)}
-.status{font:600 13px Inter,sans-serif;background:var(--cu);color:var(--bg);border-radius:4px;padding:2px 8px;margin-left:6px;white-space:nowrap}
-.part h3{font-size:clamp(26px,2.8vw,34px);margin:4px 0 10px}
+.part{border-top:2px solid var(--ink);padding:28px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 44px}
+.part .pn{font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
+.status{font:500 13px "IBM Plex Sans",sans-serif;color:var(--ink);margin-left:8px;white-space:nowrap}
+.part h3{font-size:clamp(26px,2.8vw,34px);margin:4px 0 12px}
 .part .one{font-size:17px;margin:0 0 16px}
 .spec{width:100%;border-collapse:collapse;font-size:15px}
-.spec th{text-align:left;font-weight:600;padding:7px 12px 7px 0;color:var(--mute);width:6.5em;vertical-align:top}
-.spec td{padding:7px 0;border-bottom:1px solid var(--rule)}
+.spec th{text-align:left;font-weight:600;padding:8px 12px 8px 0;color:var(--mute);width:6.5em;vertical-align:top}
+.spec td{padding:8px 0;border-bottom:1px solid var(--rule)}
 .spec tr:first-child td,.spec tr:first-child th{border-top:1px solid var(--rule)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.tags li{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:2px 8px;font-size:14px;white-space:nowrap}
-.plinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-weight:600}
+.tags{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0 4px}
+.tags li{white-space:nowrap}
+.tags li:not(:last-child)::after{content:","}
+.plinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-weight:600}
 .plinks a{min-height:44px;display:inline-flex;align-items:center}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:22px}
-.metrics div{padding:14px 16px;border-right:1px solid var(--rule);background:var(--panel)}
+.metrics{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:24px}
+.metrics div{padding:16px 20px;border-right:1px solid var(--rule);background:var(--panel)}
 .metrics div:last-child{border-right:0}
-.metrics strong{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Inter Tight",sans-serif;color:var(--cu);white-space:nowrap}
+.metrics strong{display:block;font:600 clamp(22px,2.2vw,26px)/1.15 "IBM Plex Sans",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.metrics div:first-child strong{font-size:clamp(28px,3vw,36px);color:var(--cu)}
 .metrics span{font-size:14px;color:var(--mute)}
-.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
 .story h4{margin:0 0 4px;font-size:16px}
 .story p{margin:0;color:var(--ink)}
-.story .wide{grid-column:1/-1;background:var(--panel);border-left:3px solid var(--cu);padding:14px 18px;border-radius:0 6px 6px 0}
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 32px}
-.skills h3{font-size:18px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.story .wide{grid-column:1/-1;background:var(--panel);border:1px solid var(--rule);padding:16px 20px;border-radius:8px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
+.skills h3{font-size:18px;letter-spacing:0;margin-bottom:8px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
 .skills ul{margin:0;padding:0;list-style:none}
-.skills li{padding:5px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px}
+.skills li{padding:4px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .skills li small{color:var(--mute);font-size:13px;white-space:nowrap}
 .alt{background:var(--panel)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
-.entry{padding:14px 0;border-top:1px solid var(--rule)}
-.entry h3{font-size:19px}
+.entry{padding:16px 0;border-top:1px solid var(--rule)}
+.entry h3{font-size:19px;letter-spacing:0}
 .entry .when{color:var(--mute);font-size:15px;white-space:nowrap}
-.entry p{margin:6px 0 0}
+.entry p{margin:8px 0 0}
 .entry ul{margin:8px 0 0;padding-left:20px}
 footer{background:var(--mask2);color:var(--silk)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
 footer h2{font-size:clamp(28px,3.4vw,40px)}
-footer p{color:#bccbea;margin:10px 0 0}
+footer p{color:#bccbea;margin:12px 0 0}
 footer .contact{display:grid;gap:8px;font-size:16px}
-footer .contact a{color:var(--cuhi)}
+footer .contact a{color:var(--silk)}
 @media(max-width:900px){.part{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.top,footer .wrap{grid-template-columns:minmax(0,1fr)}.links{justify-content:flex-start}}
-@media(max-width:600px){.story,.two{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:4px 16px}nav b{width:100%}.metrics div{border-right:0;border-bottom:1px solid var(--rule)}}
+@media(max-width:600px){.spec tr{display:grid;padding:8px 0;border-bottom:1px solid var(--rule)}.spec th,.spec td{border:0!important;padding:0;width:auto}.spec tr:first-child{border-top:1px solid var(--rule)}.metrics{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.metrics div:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--rule)}.metrics div:nth-child(2){border-right:1px solid var(--rule)}.quiet{margin-left:0}.story,.two{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:4px 16px}nav b{width:100%}}
 </style>
 </head>
 <body>
@@ -96,17 +106,17 @@ footer .contact a{color:var(--cuhi)}
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>Kenny Mac, computer engineering</h1>
-        <p class="lede">Computer engineering student at Texas Tech. I build embedded systems from the circuit up: MOSFET drivers and current sensing, firmware in assembly, MicroPython and C++. Next I'm heading into VLSI and FPGA design.</p>
+        <h1>Kenny Mac</h1>
+        <p class="title">Computer Engineering, Texas Tech</p>
+        <p class="lede">I build embedded hardware, from MOSFET drivers to assembly firmware.</p>
       </div>
       <div class="links">
         <a class="btn main" href="mailto:mackenny2005@gmail.com">Email me</a>
         <a class="btn" href="https://kenny-mac.github.io/Kenny_Mac_Resume.pdf">Résumé</a>
-        <a class="btn" href="https://github.com/Kenny-Mac">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/kenny-mac-aa3a16365/">LinkedIn</a>
+        <span class="quiet"><a href="https://github.com/Kenny-Mac">GitHub</a><a href="https://www.linkedin.com/in/kenny-mac-aa3a16365/">LinkedIn</a></span>
       </div>
     </div>
-    <div class="facts"><span>B.S. Computer Engineering, Texas Tech University, May 2028</span><span>Focus: VLSI, FPGA design, electronic devices</span><span>Seeking: hardware internship, summer 2027</span></div>
+    <div class="facts"><span>Class of 2028 · Seeking a summer 2027 internship in VLSI or FPGA design</span></div>
     <div class="fig" id="board" aria-label="Circuit board diagram; each chip links to a project"><svg id="pcb" role="img"></svg></div>
     
   </div>
@@ -115,14 +125,14 @@ footer .contact a{color:var(--cuhi)}
 <main>
 <section class="band" id="projects">
   <div class="wrap">
-    <div class="sec-h"><h2>Projects</h2><p>Each one: what it is, what I did, the hardest problem, and the numbers.</p></div>
+    <div class="sec-h"><h2>Projects</h2></div>
     <div id="parts"></div>
   </div>
 </section>
 
 <section class="band alt" id="skills">
   <div class="wrap">
-    <div class="sec-h"><h2>Skills</h2><p>Each skill is tied to the project where I used it.</p></div>
+    <div class="sec-h"><h2>Skills</h2></div>
     <div class="skills" id="skillgrid"></div>
   </div>
 </section>
@@ -149,7 +159,7 @@ footer .contact a{color:var(--cuhi)}
 
 <footer class="band" id="contact">
   <div class="wrap">
-    <div><h2>Looking for a summer 2027 internship in VLSI, FPGA or chip design.</h2><p>Happy to walk through any schematic, waveform or line of RTL on this page.</p></div>
+    <div><h2>Looking for a summer 2027 internship in VLSI, FPGA or chip design</h2><p>Happy to walk through any circuit, measurement or line of code on this page.</p></div>
     <div class="contact"><span>Email: <a href="mailto:mackenny2005@gmail.com">mackenny2005@gmail.com</a></span><span>Résumé: <a href="https://kenny-mac.github.io/Kenny_Mac_Resume.pdf">Kenny_Mac_Resume.pdf</a></span><span>GitHub: <a href="https://github.com/Kenny-Mac">github.com/Kenny-Mac</a></span><span>LinkedIn: <a href="https://www.linkedin.com/in/kenny-mac-aa3a16365/">linkedin.com/in/kenny-mac</a></span></div>
   </div>
 </footer>
@@ -158,7 +168,7 @@ footer .contact a{color:var(--cuhi)}
 {
 const GH="https://github.com/Kenny-Mac";
 const projects=[
- {id:"rover",pn:"PRJ-01",chip:"Rover",title:"Autonomous recycling rover",
+ {id:"rover",pn:"U1",chip:"Rover",pkg:"qfn",mk:["RP2040"],title:"Autonomous recycling rover",
   one:"A Raspberry Pi Pico rover that finds a washer by color, grabs it with an electromagnet arm, and navigates back to the matching bucket using an IR beacon and dead reckoning. It runs on my own MOSFET H-bridges, protected by an analog overcurrent board.",
   role:"Built the rover hardware, including my own two-channel MOSFET H-bridge and the overcurrent protection board; wired and integrated every sensor; ran all testing and calibration on hardware",time:"Robotics Lab class project · Nov 2026",
   stack:["RP2040 (Pico)","MicroPython","MOSFET H-bridge","LM393 comparators","Current sensing","Autodesk Fusion","3D printing"],
@@ -167,7 +177,7 @@ const projects=[
   built:"A state machine runs a zigzag search, picks up the washer with a 270° servo arm when the TCS3200 sees the target color, dead-reckons back to its start, sweeps for the NEC-coded IR beacon, then squares up to the bucket with ultrasonics and dumps. The H-bridge driver enforces a 10 ms dead time and never drives both directions at once.",
   hard:"Overcurrent protection never tripped. I turned the Pico into a test instrument (PWM through an RC filter as a DAC, interrupts timing the output) and measured trip points from 0.43 V to 2.60 V. That exposed three faults: the sense point sat on the high side near 9.6 V instead of near 0 V; a 0.1 Ω shunt needed 4.3 A to trip, so I resized it to about 0.5 Ω using I = V/R and P = I²R; and 200 Hz PWM chopped the stall current into 2–3 ms pulses. The fix measures the comparator's duty cycle over 300 ms windows against a learned baseline.",
   links:[["Overcurrent board datasheet I wrote (PDF)",""],["Code on GitHub","https://github.com/Kenny-Mac/Autonomous-Recycling-Rover"],["Demo video",""]]},
- {id:"maze",pn:"PRJ-02",chip:"MSP430 Maze",short:"Maze",title:"Hedge maze game in MSP430 assembly",
+ {id:"maze",pn:"U2",chip:"MSP430 Maze",short:"Maze",pkg:"qfp",mk:["MSP430","FR6989"],title:"Hedge maze game in MSP430 assembly",
   one:"A fog-of-war maze game written entirely in assembly on an MSP430FR6989. It draws to a 128×128 color TFT over SPI, reads a joystick through the 12-bit ADC, and gives you bombs that break through orange walls.",
   role:"Wrote the game in MSP430 assembly: display driver, input handling and game logic",time:"Microcontrollers final project · Spring 2026",
   stack:["MSP430FR6989","Assembly","SPI (eUSCI_B0)","12-bit ADC","ST7735 TFT"],
@@ -176,7 +186,7 @@ const projects=[
   built:"A 16×16 maze stored as a byte map (path, wall, goal, bombable wall). The ADC samples the joystick's two axes; each move is bounds-checked, then a 5×5 area around the player is revealed by drawing 8×8-pixel cells through the ST7735's column and row address windows. Two buttons handle reset and a 3-bomb inventory, and reaching the goal shows a win screen.",
   hard:"The MSP430 has no hardware multiply, and nested calls kept overwriting the registers holding loop state. I computed every map and pixel index with left shifts (row × 16, col × 8), moved loop state into RAM variables so it survives calls, and wrote a variable-argument macro to send the ST7735's long initialization sequence cleanly.",
   links:[["Code on GitHub","https://github.com/Kenny-Mac/MSP430-Maze-Game"],["Gameplay video",""]]},
- {id:"nfc",pn:"PRJ-03",status:"In progress",chip:"NFC Opener",short:"NFC",title:"Battery-powered NFC garage door opener",
+ {id:"nfc",pn:"U3",status:"In progress",chip:"NFC Opener",short:"NFC",pkg:"mod",mk:["ESP32-C3"],title:"Battery-powered NFC garage door opener",
   one:"A weatherproof outdoor reader that wakes from deep sleep when an authorized NFC card is tapped, then opens a Chamberlain garage door by electrically pressing a paired remote, with no wiring into the opener.",
   role:"System requirements, component selection, power budget, pin planning, firmware v0.1 and the outdoor enclosure design",time:"Personal project · started Nov 2026; parts on order",
   stack:["ESP32-C3 (RISC-V)","PN5180 NFC","C++ / Arduino","SPI","Optocoupler isolation","Low-power design","Autodesk Fusion"],
@@ -218,49 +228,83 @@ const cham=(pts,c)=>{const out=[pts[0]];for(let i=1;i<pts.length-1;i++){const [a
 const fmt=pts=>pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
 const draw=()=>{
  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
- const n=projects.length,NP=8,use=[1,3,5,7],P=use.length,L=n*P;
- // one layout at every width: chips in a row on top, J1 lying along the bottom with its pins pointing up
- const side=Math.max(16,W*0.04),cw=Math.min(230,(W-2*side)/(n+(n+1)*0.35)),gap=(W-2*side-n*cw)/(n+1);
- const ch=Math.min(110,Math.max(64,H*0.28)),cy=Math.max(18,H*0.08);
- const chips=projects.map((p,i)=>({p,x:side+gap*(i+1)+cw*i,y:cy,w:cw,h:ch}));
- const hs=Math.max(9,Math.min(12,W/90)),hy=H-30,h0=W/2-(L-1)*hs/2;
- const top=cy+ch+18,bot=hy-22;
- const tg=[];chips.forEach((c,i)=>use.forEach(m=>tg.push(c.x+c.w*(m+0.5)/NP)));
- const hxs=tg.map((_,j)=>h0+j*hs);
- // traces heading right: left ones take the higher lanes; heading left: right ones take the higher lanes. Nothing crosses.
+ const n=projects.length,use=4,L=n*use,small=W<560;
+ // parts sit in one row along the top, their bottom pins share one baseline; J1 lies along the bottom
+ const side=Math.max(16,W*0.04),cw=(W-2*side)/(n+(n+1)*0.35),gap=(W-2*side-n*cw)/(n+1);
+ const labY=small?20:26,top=labY+(small?14:22);
+ const sz=Math.min(cw*(small?0.78:0.62),H*0.36,150);
+ const parts=projects.map((p,i)=>{
+  const cx=side+gap*(i+1)+cw*i+cw/2;
+  const lead=p.pkg==="qfp"?Math.max(5,sz*0.05):0;
+  const bw=p.pkg==="mod"?Math.min(cw*0.98,sz*1.3):p.pkg==="qfn"?sz*0.78:sz-2*lead;
+  const bh=p.pkg==="mod"?sz*0.82:p.pkg==="qfn"?sz*0.78:sz-2*lead;
+  return {p,cx,bw,bh,lead};
+ });
+ const band=Math.max(...parts.map(q=>q.bh+2*q.lead)),mid=top+band/2;
+ parts.forEach(q=>{q.y=mid-q.bh/2;q.x=q.cx-q.bw/2;q.bot=q.y+q.bh+q.lead;
+  const np=q.p.pkg==="mod"?9:q.p.pkg==="qfn"?7:10;
+  q.np=np;q.px=Array.from({length:np},(_,m)=>q.x+q.bw*(m+0.5+(q.p.pkg==="qfp"?0.6:0))/(np+(q.p.pkg==="qfp"?1.2:0)));
+  const pick=np===7?[1,2,4,5]:np===9?[1,3,5,7]:[2,4,5,7];
+  q.tg=pick.map(m=>q.px[m]);});
+ const base=Math.max(...parts.map(q=>q.bot)),ends=parts.flatMap(q=>Array(use).fill(q.bot));
+ const hs=Math.max(9,Math.min(12,W/90)),hy=H-28,h0=W/2-(L-1)*hs/2;
+ const ltop=base+18,lbot=hy-22;
+ const tg=parts.flatMap(q=>q.tg),hxs=tg.map((_,j)=>h0+j*hs);
  const R=[],Lf=[];tg.forEach((x,j)=>(x>=hxs[j]?R:Lf).push(j));
- const nl=Math.max(R.length,Lf.length),ly=r=>top+(bot-top)*(nl>1?r/(nl-1):0.5),lane=new Array(L);
+ const nl=Math.max(R.length,Lf.length),ly=r=>ltop+(lbot-ltop)*(nl>1?r/(nl-1):0.5),lane=new Array(L);
  R.forEach((j,r)=>lane[j]=ly(r));Lf.slice().reverse().forEach((j,r)=>lane[j]=ly(r));
- const c45=Math.min(9,(bot-top)/(nl+1));
- const paths=tg.map((x,j)=>cham([[hxs[j],hy],[hxs[j],lane[j]],[x,lane[j]],[x,cy+ch+4]],c45));
- let o=`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f2d"/><stop offset="1" stop-color="#121614"/></linearGradient><pattern id="vias" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#0a2a66"/></pattern></defs>`;
+ const c45=Math.min(9,(lbot-ltop)/(nl+1));
+ const paths=tg.map((x,j)=>cham([[hxs[j],hy],[hxs[j],lane[j]],[x,lane[j]],[x,ends[j]]],c45));
+ const silk="#dbe4f6",mono="IBM Plex Mono,monospace",sans="IBM Plex Sans,sans-serif";
+ let o=`<defs><linearGradient id="ic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f33"/><stop offset="1" stop-color="#16191c"/></linearGradient><linearGradient id="can" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe3e8"/><stop offset="1" stop-color="#9da5ae"/></linearGradient><pattern id="vias" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#0a2a66"/></pattern></defs>`;
  o+=`<rect width="${W}" height="${H}" fill="var(--mask2)"/><rect width="${W}" height="${H}" fill="url(#vias)"/>`;
+ // board outline in silkscreen
+ o+=`<rect x="6.5" y="6.5" width="${W-13}" height="${H-13}" rx="6" fill="none" stroke="${silk}" stroke-opacity=".18"/>`;
  const hb={x:hxs[0]-10,y:hy-8,w:hxs[L-1]-hxs[0]+20,h:16};
  o+=`<rect x="${hb.x}" y="${hb.y}" width="${hb.w}" height="${hb.h}" rx="2" fill="#20262e"/>`;
- paths.forEach((pts,j)=>{const d=fmt(pts);o+=`<path class="trace" d="${d}"/>`;if(j%P===1)o+=`<path class="pulse" d="${d}" style="animation-delay:${Math.floor(j/P)*0.9}s"/>`;});
+ paths.forEach((pts,j)=>{o+=`<path class="trace" data-c="${Math.floor(j/use)}" d="${fmt(pts)}"/>`;});
  hxs.forEach(x=>o+=`<circle cx="${x}" cy="${hy}" r="${hs>10?4:3.4}" fill="#d9a066"/>`);
- o+=`<text x="${hb.x-8}" y="${hy+5}" text-anchor="end" fill="#d3def5" font-family="JetBrains Mono,monospace" font-size="14">J1</text>`;
- const fs=Math.max(13,Math.min(20,cw*0.12)),fs2=Math.max(12,Math.min(14,cw*0.08));
- chips.forEach(c=>{
-  let lab=c.p.chip,f=Math.min(20,(c.w-14)/(lab.length*0.6));
-  if(f<13&&c.p.short){lab=c.p.short;f=Math.min(20,(c.w-14)/(lab.length*0.6));}
-  f=Math.max(12,Math.min(fs,f));
-  let pins="";
-  for(let m=0;m<NP;m++){const px=c.x+c.w*(m+0.5)/NP-3;pins+=`<rect x="${px}" y="${c.y-7}" width="6" height="8" fill="#c9cdcb"/><rect x="${px}" y="${c.y+c.h-1}" width="6" height="8" fill="#c9cdcb"/>`;}
-  o+=`<g class="chip" tabindex="0" role="link" data-id="${c.p.id}" aria-label="Go to ${esc(c.p.title)}">
-   <rect x="${c.x+5}" y="${c.y+6}" width="${c.w}" height="${c.h}" rx="5" fill="#050f2a" opacity=".55"/>
-   ${pins}
-   <rect class="body" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="5" fill="url(#g1)" stroke="#3b423f" stroke-width="1.5"/>
-   <circle cx="${c.x+11}" cy="${c.y+11}" r="3.5" fill="#3d4441"/>
-   <text x="${c.x+c.w/2}" y="${c.y+c.h/2-2}" text-anchor="middle" fill="#f1f4f2" font-family="Inter Tight,sans-serif" font-weight="700" font-size="${f.toFixed(1)}">${esc(lab)}</text>
-   <text x="${c.x+c.w/2}" y="${c.y+c.h/2+fs2+6}" text-anchor="middle" fill="#b9c2be" font-family="JetBrains Mono,monospace" font-size="${fs2.toFixed(1)}">${esc(c.p.pn)}</text></g>`;
+ o+=`<text x="${hb.x-8}" y="${hy+5}" text-anchor="end" fill="${silk}" font-family="${mono}" font-size="13">J1</text>`;
+ parts.forEach(q=>{
+  const {p,x,y,bw,bh,lead,np,px}=q;let g="";
+  g+=`<rect x="${x+4}" y="${y+5}" width="${bw}" height="${bh}" rx="3" fill="#03102c" opacity=".5"/>`;
+  if(p.pkg==="qfp"){ // gull-wing leads on all four sides
+   const lw=Math.max(2.4,bw/np*0.42);
+   px.forEach(cx=>{g+=`<rect x="${cx-lw/2}" y="${y-lead}" width="${lw}" height="${lead+1}" fill="#c9cdd1"/><rect x="${cx-lw/2}" y="${y+bh-1}" width="${lw}" height="${lead+1}" fill="#c9cdd1"/>`;});
+   px.forEach(cx=>{const yy=y+(cx-x);g+=`<rect x="${x-lead}" y="${yy-lw/2}" width="${lead+1}" height="${lw}" fill="#c9cdd1"/><rect x="${x+bw-1}" y="${yy-lw/2}" width="${lead+1}" height="${lw}" fill="#c9cdd1"/>`;});
+   g+=`<rect class="body" x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="url(#ic)" stroke="#3a4046" stroke-width="1"/>`;
+   g+=`<circle cx="${x+bw*0.12}" cy="${y+bh*0.12}" r="${Math.max(2,bw*0.03)}" fill="#3f454b"/>`;
+  }else if(p.pkg==="qfn"){ // leadless: pads flush with the body edge
+   const pw=bw/np*0.5,ph=Math.max(3,bw*0.05);
+   g+=`<rect class="body" x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="url(#ic)" stroke="#3a4046" stroke-width="1"/>`;
+   px.forEach(cx=>{g+=`<rect x="${cx-pw/2}" y="${y+bh-ph+1}" width="${pw}" height="${ph}" fill="#c9cdd1"/><rect x="${cx-pw/2}" y="${y-1}" width="${pw}" height="${ph}" fill="#c9cdd1"/>`;
+    const yy=y+(cx-x);g+=`<rect x="${x-1}" y="${yy-pw/2}" width="${ph}" height="${pw}" fill="#c9cdd1"/><rect x="${x+bw-ph+1}" y="${yy-pw/2}" width="${ph}" height="${pw}" fill="#c9cdd1"/>`;});
+   g+=`<circle cx="${x+bw*0.16}" cy="${y+bh*0.16}" r="${Math.max(2,bw*0.035)}" fill="#3f454b"/>`;
+  }else{ // module: PCB antenna on the left, metal shield can on the right, castellated pads along the bottom
+   const aw=bw*0.3,cr=Math.max(2,bw/np*0.2);
+   g+=`<rect class="body" x="${x}" y="${y}" width="${bw}" height="${bh}" rx="3" fill="#0f2a1f" stroke="#2e4a3c" stroke-width="1"/>`;
+   let d=`M${x+aw*0.2} ${y+bh*0.8}`;const st=5;for(let k=0;k<st;k++){const xx=x+aw*(0.2+0.6*k/(st-1));d+=` L${xx} ${y+bh*0.2} L${xx+aw*0.6/(st-1)/2} ${y+bh*0.2} L${xx+aw*0.6/(st-1)/2} ${y+bh*0.8}`;}
+   g+=`<path d="${d}" fill="none" stroke="#c9a04e" stroke-width="${Math.max(1.2,bw*0.012)}"/>`;
+   g+=`<rect x="${x+aw}" y="${y+bh*0.08}" width="${bw-aw-bw*0.05}" height="${bh*0.8}" rx="2" fill="url(#can)"/>`;
+   px.forEach(cx=>{g+=`<circle cx="${cx}" cy="${y+bh}" r="${cr*1.6}" fill="#d9a066"/>`;});
+  }
+  // part marking printed on the package (big enough only)
+  const tx=p.pkg==="mod"?x+bw*0.3+(bw*0.65)/2:x+bw/2,ty=y+bh/2,fsz=Math.min(13,bw*(p.pkg==="mod"?0.085:0.11));
+  if(fsz>=8.5)p.mk.forEach((t,k)=>{g+=`<text x="${tx}" y="${ty+(k-(p.mk.length-1)/2)*fsz*1.25+fsz*0.35}" text-anchor="middle" fill="${p.pkg==="mod"?"#3b434c":"#8e969e"}" font-family="${mono}" font-size="${fsz.toFixed(1)}">${esc(t)}</text>`;});
+  // silkscreen: reference designator and project name above the part
+  let lab=p.chip,ls=small?13:Math.min(17,Math.max(14,cw*0.075));if(lab.length*ls*0.56>cw-40&&p.short)lab=p.short;
+  const lx=q.cx,lyy=labY+(small?2:4);
+  g+=`<text class="silk" x="${lx}" y="${lyy}" text-anchor="middle" fill="${silk}" font-family="${sans}" font-weight="500" font-size="${ls.toFixed(1)}"><tspan font-family="${mono}" fill-opacity=".6" font-weight="400">${esc(p.pn)}</tspan>  ${esc(lab)}</text>`;
+  o+=`<g class="chip" tabindex="0" role="link" data-id="${p.id}" aria-label="Go to ${esc(p.title)}"><rect x="${q.cx-cw/2}" y="0" width="${cw}" height="${base+8}" fill="transparent"/>${g}</g>`;
  });
- o+=`<text x="${W-12}" y="${H-10}" text-anchor="end" fill="#9db2df" font-family="JetBrains Mono,monospace" font-size="13">${W<560?"tap a chip":"click a chip to open the project"}</text>`;
+ o+=`<text x="${W-14}" y="${H-14}" text-anchor="end" fill="${silk}" fill-opacity=".55" font-family="${mono}" font-size="12">${small?"tap a part":"click a part to open the project"}</text>`;
  s.innerHTML=o;
 };
 const ro=new ResizeObserver(draw);ro.observe(s);
 const go=e=>{const g=e.target.closest(".chip");if(!g)return;if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;e.preventDefault();document.getElementById(g.dataset.id).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
 s.addEventListener("click",go);s.addEventListener("keydown",go);
+const lit=e=>{const g=e.target.closest(".chip");const i=g?projects.findIndex(p=>p.id===g.dataset.id):-1;s.querySelectorAll(".trace").forEach(t=>t.classList.toggle("on",+t.dataset.c===i));};
+s.addEventListener("pointerover",lit);s.addEventListener("pointerleave",lit);s.addEventListener("focusin",lit);s.addEventListener("focusout",lit);
 }
 </script>
 </body>
