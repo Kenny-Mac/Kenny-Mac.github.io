@@ -188,7 +188,7 @@ const projects=[
   stack:["RP2040 (Pico)","MicroPython","MOSFET H-bridge","LM393 comparators","Current sensing","Autodesk Fusion","3D printing"],
   metrics:[["15–41%","comparator HIGH time with a stalled wheel, vs. 0–3% driving normally"],["~10 mV","measured hysteresis and channel match"],["38 of 38","IR frames decoded during ultrasonic pings, up from 0 of 22, with a hard-interrupt decoder"]],
   photos:[["img/rover.jpg","The finished rover: blue and black 3D-printed body, yellow wheels, ultrasonic sensor on the front and the electromagnet arm lowered","The finished rover. The arm swings the electromagnet over the bin.",800,800],["img/rover-arena.jpg","The rover at its pink bucket in the arena, with cyan, magenta and yellow washers on the floor","Demo day in the arena, next to the magenta bucket.",1200,745]],
-  model:["models/rover-chassis.glb","3D model of the rover chassis with its lid","The chassis I modeled in Autodesk Fusion. Drag to rotate, scroll or pinch to zoom."],
+  model:["models/rover.glb","3D model of the full rover: chassis, lid, wheels, motors, sensors and electronics","The full rover as I modeled it in Autodesk Fusion. Drag to rotate, scroll or pinch to zoom."],
   problem:"The class brief: detect washers by color, deliver the right one to a beacon-marked bucket, stay inside the arena tape, and stop the motors when they jam.",
   built:"A state machine runs a zigzag search, picks up the washer with a 270° servo arm when the TCS3200 sees the target color, dead-reckons back to its start, sweeps for the NEC-coded IR beacon, then squares up to the bucket with ultrasonics and dumps. The H-bridge driver enforces a 10 ms dead time and never drives both directions at once.",
   hard:"Overcurrent protection never tripped. I turned the Pico into a test instrument (PWM through an RC filter as a DAC, interrupts timing the output) and measured trip points from 0.43 V to 2.60 V. That exposed three faults: the sense point sat on the high side near 9.6 V instead of near 0 V; a 0.1 Ω shunt needed 4.3 A to trip, so I resized it to about 0.5 Ω using I = V/R and P = I²R; and 200 Hz PWM chopped the stall current into 2–3 ms pulses. The fix measures the comparator's duty cycle over 300 ms windows against a learned baseline.",
@@ -236,7 +236,7 @@ document.getElementById("parts").innerHTML=projects.map(p=>`
     <div class="wide"><h4>Hardest problem and how I solved it</h4><p>${esc(p.hard)}</p></div>
    </div>
    ${p.photos?`<div class="photos">${p.photos.map(f=>`<figure><img src="${esc(f[0])}" alt="${esc(f[1])}" width="${f[3]}" height="${f[4]}" loading="lazy"><figcaption>${esc(f[2])}</figcaption></figure>`).join("")}</div>`:""}
-   ${p.model?`<figure class="model"><model-viewer src="${esc(p.model[0])}" alt="${esc(p.model[1])}" camera-controls camera-orbit="35deg 65deg 0.62m" shadow-intensity="1" exposure="0.9" tone-mapping="neutral" loading="lazy"></model-viewer><figcaption>${esc(p.model[2])}</figcaption></figure>`:""}
+   ${p.model?`<figure class="model"><model-viewer src="${esc(p.model[0])}" alt="${esc(p.model[1])}" camera-controls camera-orbit="35deg 65deg 0.72m" shadow-intensity="1" exposure="0.9" tone-mapping="neutral" loading="lazy"></model-viewer><figcaption>${esc(p.model[2])}</figcaption></figure>`:""}
   </div>
  </article>`).join("");
 document.getElementById("skillgrid").innerHTML=skills.map(g=>`<div><h3>${esc(g[0])}</h3><ul>${g[1].map(s=>`<li>${esc(s[0])}<small>${esc(s[1])}</small></li>`).join("")}</ul></div>`).join("");
